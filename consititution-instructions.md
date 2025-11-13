@@ -7,10 +7,19 @@
 - **虛擬環境**:
     - 專案使用 `poetry` 搭配 `uv` 進行套件管理。
     - **所有**開發、測試、安裝與執行等操作，都必須在由 Poetry 管理的 `.venv` 虛擬環境中進行。
-    - 於開發,測試中安裝的新套件,都統一用poetry add/remove {package}指令統一添加管理
+    - 於開發、測試中安裝的新套件，都統一用 `poetry add/remove {package}` 指令統一添加管理。
 
 - **指令稿**:
     - 應在 `pyproject.toml` 的 `[tool.poetry.scripts]` 中定義常用指令，例如啟動服務、執行測試等，以簡化工作流程。
+
+## 2. 程式碼風格與品質 (Code Style & Quality)
+
+- **格式化與 Linting**:
+    - 本專案使用 `black` 進行統一的程式碼格式化。
+    - 使用 `ruff` 進行程式碼 Linting 和導入排序。
+
+- **詳細設定**:
+    - 所有相關工具的具體設定（例如 `pyproject.toml` 中的配置）和使用說明，請參閱 [程式設計規範 (program-guidelines.md)](program-guidelines.md)。
 
 ## 3. 相關規範文件 (Related Guidelines)
 
