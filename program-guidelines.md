@@ -22,8 +22,8 @@
 
   [tool.ruff]
   line-length = 88
-  select = ["E", "W", "F", "I"] # E/W: pycodestyle, F: Pyflakes, I: isort
-  ignore = []
+  select = ["F", "I", "S"] # E/W: pycodestyle, F: Pyflakes, I: isort
+  ignore = ["E501"]
 
   [tool.ruff.isort]
   known_first_party = ["your_project_name"] # 將 "your_project_name" 換成你的專案名稱

@@ -9,7 +9,7 @@
     - **所有**開發、測試、安裝與執行等操作，都必須在由 Poetry 管理的 `.venv` 虛擬環境中進行。
     - 於開發、測試中安裝的新套件，都統一用 `poetry add/remove {package}` 指令統一添加管理。
 
-- **指令稿**:
+- **指令**:
     - 應在 `pyproject.toml` 的 `[tool.poetry.scripts]` 中定義常用指令，例如啟動服務、執行測試等，以簡化工作流程。
 
 ## 2. 程式碼風格與品質 (Code Style & Quality)
