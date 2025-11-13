@@ -1,24 +1,24 @@
-# 程式設計規範 (Programming Guidelines)
+# Programming Guidelines
 
-本文件提供程式撰寫、風格、型別定義的統一規範，旨在提升程式碼的一致性、可讀性，並利用自動化工具確保品質。
+This document provides unified guidelines for code writing, style, and type definitions, aiming to improve code consistency, readability, and ensure quality through automation tools.
 
-## 1. 程式碼風格與品質 (Code Style & Quality)
+## 1. Code Style & Quality
 
-為確保風格一致，我們強制使用以下工具。所有提交的程式碼都**必須**通過這些工具的檢查。
+To ensure style consistency, we mandate the use of the following tools. All submitted code **must** pass these tool checks.
 
-- **程式碼格式化 (Formatter)**: `black`
-    - 專案統一使用 `black` 進行程式碼格式化。
-    - 應在 `pyproject.toml` 中設定，以確保所有開發者使用相同規則。
+- **Code Formatter**: `black`
+    - The project uniformly uses `black` for code formatting.
+    - Configuration should be set in `pyproject.toml` to ensure all developers use the same rules.
 
-- **Linter 與導入排序**: `ruff`
-    - 使用 `ruff` 進行快速的程式碼 linting 和 import 排序。
-    - `ruff` 的設定應寫在 `pyproject.toml` 中，並建議至少啟用 `pycodestyle (E, W)` 和 `Pyflakes (F)` 規則。
+- **Linter & Import Sorting**: `ruff`
+    - Use `ruff` for fast code linting and import sorting.
+    - `ruff` configuration should be written in `pyproject.toml`, and it is recommended to enable at least `pycodestyle (E, W)` and `Pyflakes (F)` rules.
 
-- **建議的 `pyproject.toml` 設定**:
+- **Recommended `pyproject.toml` Configuration**:
   ```toml
   [tool.black]
   line-length = 88
-  target-version = ['py311'] # 根據你的專案 Python 版本調整
+  target-version = ['py311'] # Adjust according to your project's Python version
 
   [tool.ruff]
   line-length = 88
@@ -26,42 +26,42 @@
   ignore = ["E501"]
 
   [tool.ruff.isort]
-  known_first_party = ["your_project_name"] # 將 "your_project_name" 換成你的專案名稱
+  known_first_party = ["your_project_name"] # Replace "your_project_name" with your project name
   ```
 
-## 2. 型別提示與資料結構 (Type Hinting & Data Structures)
+## 2. Type Hinting & Data Structures
 
-- **靜態型別檢查 (Static Type Checking)**: `mypy`
-    - 所有新程式碼都**必須**包含完整的型別提示。
-    - 使用 `mypy` 進行靜態型別檢查。
-    - **建議的 `pyproject.toml` 設定**:
+- **Static Type Checking**: `mypy`
+    - All new code **must** include complete type hints.
+    - Use `mypy` for static type checking.
+    - **Recommended `pyproject.toml` Configuration**:
       ```toml
       [tool.mypy]
-      python_version = "3.11" # 根據你的專案 Python 版本調整
+      python_version = "3.11" # Adjust according to your project's Python version
       warn_return_any = true
       ignore_missing_imports = true
-      # 為了更嚴格的檢查，可以考慮啟用以下設定
+      # For stricter checking, consider enabling the following settings
       # disallow_untyped_defs = true
       # disallow_any_unimported = true
       ```
 
-- **資料結構定義**:
-    - 當定義固定結構的字典時，應優先使用 `typing.TypedDict`。
-    - 當資料結構需要驗證、轉換或有複雜邏輯時，應使用 `pydantic.BaseModel`。
+- **Data Structure Definition**:
+    - When defining dictionaries with fixed structure, prefer using `typing.TypedDict`.
+    - When data structures require validation, conversion, or have complex logic, use `pydantic.BaseModel`.
 
-## 3. 函式與模組設計 (Function & Module Design)
+## 3. Function & Module Design
 
-- **語言**:
-    - 所有程式碼、變數命名、註解和 docstrings **必須**使用**英文**撰寫。
+- **Language**:
+    - All code, variable naming, comments, and docstrings **must** be written in **English**.
 
-- **函式簽章 (Function Signatures)**:
-    - 所有公開 (public) 的函式和方法都**必須**包含完整的參數型別和返回型別註記。
+- **Function Signatures**:
+    - All public functions and methods **must** include complete parameter types and return type annotations.
 
-- **文件字串 (Docstrings)**:
-    - 簡單的函式應至少包含一行英文 docstring 說明其功能。
+- **Docstrings**:
+    - Simple functions should at least include a one-line English docstring describing their functionality.
       ```python
       def add(a: int, b: int) -> int:
           """Adds two integers together."""
           return a + b
       ```
-    - 對於具有複雜參數、可能引發異常或行為較複雜的函式，建議採用 **Google 風格**的 docstring。
+    - For functions with complex parameters, potential exceptions, or complex behavior, it is recommended to use **Google-style** docstrings.

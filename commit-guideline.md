@@ -1,41 +1,41 @@
-# Commit 提交規範 (Commit Guidelines)
+# Commit Guidelines
 
-為建立清晰、可讀的 Git 提交歷史，並為自動化變更日誌 (Changelog) 的生成奠定基礎，本專案所有 Git Commit 訊息都應遵循 [Conventional Commits](https://www.conventionalcommits.org/) 規範。
+To establish a clear and readable Git commit history and provide a solid foundation for generating automated changelogs, all Git commit messages in this project must follow the [Conventional Commits](https://www.conventionalcommits.org/) specification.
 
-## 基本格式
+## Basic Format
 
-Commit 訊息應遵循以下結構：
+Commit messages must follow the structure below:
 
 ```
 <type>[optional scope]: <description>
 ```
 
-## Type (類型)
+## Type
 
-`type` 必須是以下之一：
+The `type` must be one of the following:
 
-- **feat**: 新增功能 (feature)。
-- **fix**: 修復 bug。
-- **docs**: 只修改文件 (documentation)。
-- **style**: 不影響程式碼運行的變動 (空格、格式等)。
-- **refactor**: 重構程式碼，既不是新增功能，也不是修復 bug。
-- **test**: 新增或修改現有的測試。
-- **chore**: 建置流程、輔助工具的變動。
+- **feat**: Adds a new feature.
+- **fix**: Fixes a bug.
+- **docs**: Documentation-only changes.
+- **style**: Changes that do not affect the code's behavior (e.g., formatting, whitespace).
+- **refactor**: Code changes that neither add a feature nor fix a bug.
+- **test**: Adds or modifies existing tests.
+- **chore**: Changes to build processes, auxiliary tools, or libraries.
 
-## 範例
+## Examples
 
-- **修復 bug**:
+- **Bug Fix**:
   ```
   fix: correct user login validation logic
   ```
 
-- **新增功能**:
+- **New Feature**:
   ```
   feat(api): add endpoint for user profile retrieval
   ```
 
-- **標示重大變更 (Breaking Change)**:
-  在 `type` 或 `footer` 加上 `!` 或 `BREAKING CHANGE:`。
+- **Breaking Change**:
+  Indicate breaking changes by adding `!` to the `type` or including `BREAKING CHANGE:` in the footer.
   ```
   feat!: remove deprecated `getUser` endpoint
   ```

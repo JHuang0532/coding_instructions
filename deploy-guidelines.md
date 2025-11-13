@@ -1,38 +1,38 @@
-# 部署規範 (Deployment Guidelines)
+# Deployment Guidelines
 
-本文件定義了應用程式的部署標準。所有部署腳本（如 Dockerfile）和 CI/CD 流程都應遵循以下規範。
+This document defines the deployment standards for the application. All deployment scripts (e.g., Dockerfile) and CI/CD processes must adhere to the following guidelines.
 
-## 1. 核心原則 (Core Principles)
+## 1. Core Principles
 
-- **容器化優先**: 所有應用程式都應以 Docker 容器的形式進行部署，以確保環境一致性。
-- **安全第一**: 最小化攻擊面，絕不將敏感資訊寫入映像中。
-- **效率**: 映像應盡可能小，建置速度應盡可能快。
+- **Containerization Priority**: All applications must be deployed in Docker containers to ensure environment consistency.
+- **Security First**: Minimize attack surfaces and never hardcode sensitive information into images.
+- **Efficiency**: Images should be as small as possible, and build times should be minimized.
 
-## 2. Dockerfile 最佳實踐 (Dockerfile Best Practices)
+## 2. Dockerfile Best Practices
 
-- **基礎映像 (Base Image)**:
-    - 應選用 `python:<version>-slim` 作為基礎映像，以大幅減少映像體積。
+- **Base Image**:
+    - Use `python:<version>-slim` as the base image to significantly reduce image size.
 
-- **多階段建置 (Multi-stage Builds)**:
-    - **必須**使用多階段建置。一個階段用於安裝依賴和建置專案，另一個階段僅複製必要的產出物到一個乾淨的 `slim` 映像中。這能有效減少最終映像的大小。
+- **Multi-stage Builds**:
+    - **Must** use multi-stage builds. One stage is for installing dependencies and building the project, while another stage copies only the necessary artifacts into a clean `slim` image. This effectively reduces the final image size.
 
-- **安全性 (Security)**:
-    - **建立非 root 使用者**: 容器內的應用程式**禁止**以 `root` 權限執行。應建立一個專用的非 root 使用者。
+- **Security**:
+    - **Establish Non-root User**: Applications inside the container **must not** run as `root`. Create a dedicated non-root user.
       ```Dockerfile
       RUN groupadd -r appgroup && useradd -r -g appgroup appuser
       USER appuser
       ```
-    - **最小化內容**: 只複製應用程式執行所需的檔案到最終映像中，避免包含原始碼、建置工具或暫存檔。
+    - **Minimize Content**: Only copy files required for application execution into the final image, avoiding inclusion of source code, build tools, or temporary files.
 
-- **使用 `.dockerignore`**:
-    - 專案根目錄下**必須**包含 `.dockerignore` 檔案。
-    - 應排除 `.git`, `.venv`, `__pycache__`, `*.pyc`, `*.md`, `dist/`, `build/` 等不應包含在映像中的檔案和目錄。
+- **Use `.dockerignore`**:
+    - The project root **must** include a `.dockerignore` file.
+    - Exclude `.git`, `.venv`, `__pycache__`, `*.pyc`, `*.md`, `dist/`, `build/`, and other unnecessary files and directories from the image.
 
-- **健康檢查 (Health Checks)**:
-    - 建議在 Dockerfile 中加入 `HEALTHCHECK` 指令，讓容器引擎能監控應用程式的健康狀態。
+- **Health Checks**:
+    - It is recommended to include `HEALTHCHECK` instructions in the Dockerfile to allow the container engine to monitor the application's health status.
 
-## 3. 設定與密鑰管理 (Configuration & Secrets)
+## 3. Configuration & Secrets Management
 
-- **環境變數**:
-    - 所有環境相關的設定（如資料庫連線、外部服務 URL）和密鑰（API Keys, Passwords）**必須**透過環境變數或 Secrets Management 工具（如 HashiCorp Vault, AWS Secrets Manager）注入。
-    - **嚴禁**將任何敏感資訊硬編碼 (hard-code) 在程式碼、Dockerfile 或版本控制的任何檔案中。
+- **Environment Variables**:
+    - All environment-related configurations (e.g., database connections, external service URLs) and secrets (e.g., API keys, passwords) **must** be injected via environment variables or secrets management tools (e.g., HashiCorp Vault, AWS Secrets Manager).
+    - **Strictly Prohibited**: Hardcoding any sensitive information in the source code, Dockerfile, or version-controlled files.
